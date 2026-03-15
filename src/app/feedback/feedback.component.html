@@ -1,0 +1,122 @@
+
+<div class="feedback-container">
+  <!-- Header Section -->
+  <div class="page-header">
+    
+  </div>
+
+  <!-- Feedback Form Section -->
+  <div class="feedback-card">
+    <div class="form-header">
+      <h2>💬 Feedback</h2>
+
+    </div>
+
+    <form (ngSubmit)="submitdata()" class="feedback-form">
+      <div class="form-group">
+        <label for="email">
+          <span class="label-text">Email Address</span>
+          <span class="required">*</span>
+        </label>
+        <div class="input-wrapper">
+          <span class="input-icon">✉️</span>
+          <input 
+            type="email" 
+            id="email" 
+            [(ngModel)]="feed.emailid" 
+            name="email" 
+            placeholder="your.email@example.com"
+            required
+            class="form-input">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="suggestion">
+          <span class="label-text">Your Feedback & Suggestions</span>
+          <span class="required">*</span>
+        </label>
+        <div class="input-wrapper textarea-wrapper">
+          <textarea 
+            id="suggestion"
+            name="suggestion" 
+            [(ngModel)]="feed.suggesion"
+            placeholder="Share your thoughts about our products, service, or any suggestions for improvement..."
+            required
+            class="form-textarea"
+            rows="6"></textarea>
+        </div>
+        <span class="char-count">{{ feed.suggesion?.length || 0 }} / 500 characters</span>
+      </div>
+
+      <div class="form-group">
+        <label for="rating">
+          <span class="label-text">Rating</span>
+          <span class="required">*</span>
+        </label>
+        <div class="rating-input">
+          <div class="stars-container">
+            <button 
+              type="button"
+              class="star-btn"
+              [class.active]="feed.rating === 1"
+              (click)="feed.rating = 1"
+              title="Poor">
+              ⭐
+            </button>
+            <button 
+              type="button"
+              class="star-btn"
+              [class.active]="feed.rating === 2"
+              (click)="feed.rating = 2"
+              title="Fair">
+              ⭐
+            </button>
+            <button 
+              type="button"
+              class="star-btn"
+              [class.active]="feed.rating === 3"
+              (click)="feed.rating = 3"
+              title="Good">
+              ⭐
+            </button>
+            <button 
+              type="button"
+              class="star-btn"
+              [class.active]="feed.rating === 4"
+              (click)="feed.rating = 4"
+              title="Very Good">
+              ⭐
+            </button>
+            <button 
+              type="button"
+              class="star-btn"
+              [class.active]="feed.rating === 5"
+              (click)="feed.rating = 5"
+              title="Excellent">
+              ⭐
+            </button>
+          </div>
+          <span class="rating-value" *ngIf="feed.rating">{{ feed.rating }} out of 5 stars</span>
+          <span class="rating-placeholder" *ngIf="!feed.rating">Click to rate (1-5 stars)</span>
+        </div>
+      </div>
+
+      <!-- Success Message -->
+      <div *ngIf="successMessage" class="alert alert-success">
+        {{ successMessage }}
+      </div>
+
+      <!-- Error Message -->
+      <div *ngIf="errorMessage" class="alert alert-error">
+        {{ errorMessage }}
+      </div>
+
+      <button type="submit" class="btn-submit" [disabled]="isSubmitting">
+        <span class="btn-icon" *ngIf="!isSubmitting">✨</span>
+        <span class="btn-icon" *ngIf="isSubmitting">⏳</span>
+        {{ isSubmitting ? 'Submitting...' : 'Submit Feedback' }}
+      </button>
+    </form>
+  </div>
+</div>

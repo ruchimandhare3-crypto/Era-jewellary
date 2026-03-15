@@ -1,0 +1,40 @@
+<div class="myorder-card">
+  <div class="header-block">
+    <div>
+      <h2>My Orders</h2>
+      <p>Review your checkout history and order details.</p>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="info-box">Loading orders...</div>
+  <div *ngIf="error && !loading" class="error-box">{{ error }}</div>
+
+  <div *ngIf="!loading && !error && orders.length === 0" class="info-box">
+    No orders found. Add items to cart and place an order to see them here.
+  </div>
+
+  <div *ngIf="orders.length > 0" class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+        
+          <th>Price</th>
+          <th>Qty</th>
+          <th>Address</th>
+          <th>Payment</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let o of orders">
+          <td>{{ o.productname || 'N/A' }}</td>
+          
+          <td>₹{{ o.price | number:'1.2-2' }}</td>
+          <td>{{ o.quantity }}</td>
+          <td>{{ o.address }}</td>
+          <td>{{ o.payment }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

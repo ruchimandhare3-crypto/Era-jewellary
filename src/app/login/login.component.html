@@ -1,0 +1,75 @@
+<div class="login-page">
+  <div class="login-container">
+    <!-- Header -->
+    <div class="login-header">
+      <h1>login here</h1>
+      
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-message" *ngIf="successMessage">
+      {{ successMessage }}
+    </div>
+
+    <!-- Error Message -->
+    <div class="error-banner" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Login Form -->
+    <form #loginForm="ngForm" (ngSubmit)="submitdata()" class="login-form">
+      
+      <!-- Email Address -->
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input 
+          type="email" 
+          id="email" 
+          [(ngModel)]="reg.emailid" 
+          name="email" 
+          #em="ngModel" 
+          required
+          email
+          placeholder="Enter your email address"
+          class="form-input"
+          [disabled]="isLoading">
+        <div class="error-message" *ngIf="em.touched && !em.valid">
+          <span *ngIf="em.errors?.['required']">Email is required</span>
+          <span *ngIf="em.errors?.['email']">Please enter a valid email</span>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password">Password *</label>
+        <input 
+          type="password" 
+          id="password" 
+          [(ngModel)]="reg.password" 
+          name="password" 
+          #password="ngModel" 
+          required
+          placeholder="Enter your password"
+          class="form-input"
+          [disabled]="isLoading">
+        <div class="error-message" *ngIf="password.touched && !password.valid">
+          <span *ngIf="password.errors?.['required']">Password is required</span>
+        </div>
+      </div>
+
+      <!-- Login Button -->
+      <button 
+        type="submit" 
+        class="login-btn"
+        [disabled]="!loginForm.valid || isLoading">
+        <span *ngIf="isLoading">Logging in...</span>
+        <span *ngIf="!isLoading">Login</span>
+      </button>
+
+      <!-- Registration Link -->
+      
+    </form>
+  </div>
+</div>
+
+

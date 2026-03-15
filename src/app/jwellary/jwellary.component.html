@@ -1,0 +1,109 @@
+  <div class="jewellery-container">
+  <!-- Header Section -->
+  <div class="page-header">
+    <h1>Our Jewellery Collection</h1>
+    
+  </div>
+
+  <!-- Alerts -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    {{ successMessage }}
+  </div>
+  <div *ngIf="errorMessage" class="alert alert-error">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Filter Section -->
+  <div class="filter-section">
+    <div class="filter-group">
+      <label>Filter by Category:</label>
+      <select [(ngModel)]="selectedCategory" (change)="filterProducts()" class="filter-select">
+        <option value="">All Categories</option>
+        <option value="Diamond">Diamond</option>
+        <option value="Gold">Gold</option>
+        <option value="platenium">platenium</option>
+        
+      </select>
+    </div>
+
+    <!-- show subcategories for diamond, gold or silver -->
+    <div class="subcategory-group" *ngIf="selectedCategory === 'Diamond' || selectedCategory === 'Gold' || selectedCategory === 'platenium'">
+      <label>Subcategory:</label>
+      <div class="subcategory-buttons">
+        <button
+          class="subcategory-btn"
+          [class.active]="selectedSubcategory === ''"
+          (click)="selectedSubcategory = ''; applyFilters()">
+          All
+        </button>
+        <button
+          *ngFor="let sub of getSubcategories()"
+          class="subcategory-btn"
+          [class.active]="selectedSubcategory === sub"
+          (click)="selectSubcategory(sub)">
+          {{ sub }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+ 
+
+
+
+
+
+  <!-- Products Grid -->
+  <div class="products-grid">
+    <div *ngIf="filteredProducts.length === 0" class="no-products">
+      <p>No products found. Try adjusting your filters.</p>
+    </div>
+
+    <div *ngFor="let product of filteredProducts" class="product-card">
+      <!-- Product Image -->
+      <div class="product-image-wrapper">
+        <img [src]="product.photo" [alt]="product.productname" class="product-image" />
+        
+       
+
+        <div class="product-overlay">
+          <button 
+            *ngIf="semail" 
+            class="quick-add-btn" 
+            (click)="gotocart(product)"
+            [attr.aria-label]="'Add ' + product.productname + ' to cart'">
+            Add to Cart
+          </button>
+          <p *ngIf="!semail" class="login-prompt">Login to add to cart</p>
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="product-info">
+        <div class="product-category">{{product.categories}}</div>
+        <h3 class="product-name">{{product.productname}}</h3>
+        <p class="product-description">{{product.description}}</p>
+        
+        <div class="product-footer">
+          <span class="product-price">₹{{product.price}}</span>
+          <div class="product-actions">
+            <button 
+              *ngIf="semail" 
+              class="add-to-cart-btn" 
+              (click)="gotocart(product)"
+              [attr.aria-label]="'Add ' + product.productname + ' to cart'">
+              <span class="cart-icon">🛒</span>
+            </button>
+            <button 
+              *ngIf="semail" 
+              class="buy-now-btn" 
+              (click)="buyNow(product)"
+              [attr.aria-label]="'Buy ' + product.productname + ' now'">
+              Buy Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

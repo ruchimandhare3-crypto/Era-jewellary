@@ -1,0 +1,122 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <!-- Logo/Brand -->
+    <a class="navbar-brand" routerLink="/" [attr.aria-label]="'Era Jewels Home'">💎 Era Jewellers</a>
+    
+    <!-- Mobile Toggle Button -->
+    <button 
+      class="navbar-toggle" 
+      type="button" 
+      [attr.aria-expanded]="mobileMenuOpen"
+      (click)="toggleMobileMenu()"
+      aria-label="Toggle navigation menu">
+      <span class="hamburger-icon"></span>
+      <span class="hamburger-icon"></span>
+      <span class="hamburger-icon"></span>
+    </button>
+    
+    <!-- Navigation Menu -->
+    <div class="navbar-menu" [class.active]="mobileMenuOpen">
+      <!-- Guest Menu -->
+      <ng-container *ngIf="usertype === 'guest'">
+        <ul class="navbar-nav navbar-nav-left">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/about" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/jwellary" routerLinkActive="active">Jewellery</a>
+          </li>
+          
+        </ul>
+        <ul class="navbar-nav navbar-nav-right">
+          <li class="nav-item">
+            <a class="nav-link register-btn" routerLink="/reg" routerLinkActive="active">Register</a>
+          </li>
+          <li class="nav-item dropdown-container">
+            <button 
+              class="nav-link dropdown-toggle" 
+              type="button"
+              (click)="toggleLoginDropdown()"
+              [attr.aria-expanded]="loginDropdownOpen"
+              aria-label="Login options">
+              Login
+              <span class="dropdown-arrow" [class.open]="loginDropdownOpen">▼</span>
+            </button>
+            <div class="dropdown-menu" [class.show]="loginDropdownOpen" *ngIf="loginDropdownOpen">
+              <a class="dropdown-item" routerLink="/log" (click)="closeLoginDropdown()">Customer Login</a>
+              <a class="dropdown-item" routerLink="/Adlogin" (click)="closeLoginDropdown()">Admin Login</a>
+            </div>
+          </li>
+        </ul>
+      </ng-container>
+      
+      <!-- Logged In User Menu -->
+      <ng-container *ngIf="usertype === 'login'">
+        <ul class="navbar-nav navbar-nav-left">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/jwellary" routerLinkActive="active">Jewellery</a>
+          </li>
+          
+        </ul>
+        <ul class="navbar-nav navbar-nav-right">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/feed" routerLinkActive="active">Feedback</a>
+          </li>
+         
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/viewfeedback" routerLinkActive="active">ViewFeedback</a>
+          </li>
+>
+
+                    <li class="nav-item">
+            <a class="nav-link" routerLink="/showcart" routerLinkActive="active">ShowCart</a>
+          </li>
+          
+
+<li class="nav-item">
+            <a class="nav-link" routerLink="/customerorder" routerLinkActive="active">Customer Orders</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/myorder" routerLinkActive="active">My Orders</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link logout" (click)="slogout()" href="javascript:void(0)" role="button">Logout</a>
+          </li>
+        </ul>
+        
+      </ng-container>
+      
+      <!-- Admin Menu -->
+      <ng-container *ngIf="usertype === 'adminlogin'">
+        <ul class="navbar-nav navbar-nav-left">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/jwellary" routerLinkActive="active">Jewellery</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/jproduct" routerLinkActive="active"> Add Products</a>
+          </li>
+        </ul>
+        <ul class="navbar-nav navbar-nav-right">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/updateproduct" routerLinkActive="active">Update Product</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/vieworder" routerLinkActive="active">View Registration</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link logout" (click)="alogout()" href="javascript:void(0)" role="button">Logout</a>
+          </li>
+        </ul>
+      </ng-container>
+    </div>
+  </div>
+</nav>

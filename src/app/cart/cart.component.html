@@ -1,0 +1,145 @@
+<div class="cart-page">
+  <div class="cart-container">
+    <!-- Error Alert -->
+    <div class="alert alert-error" *ngIf="errorMessage">
+      <span class="alert-icon">✕</span>
+      {{ errorMessage }}
+    </div>
+
+    <!-- Success Alert -->
+    <div class="alert alert-success" *ngIf="successMessage">
+      <span class="alert-icon">✓</span>
+      {{ successMessage }}
+    </div>
+
+    <!-- Cart Form -->
+    <div *ngIf="showCartForm" class="cart-form-wrapper">
+      <!-- Header -->
+      <div class="cart-header">
+        <h1>🛒 Add to Cart</h1>
+        <p>Review and confirm your product details</p>
+      </div>
+
+      <!-- Product Image -->
+      <div class="product-image-section" *ngIf="jproduct?.photo">
+        <img [src]="jproduct.photo" alt="Product photo" class="product-image" />
+      </div>
+
+      <!-- Cart Form -->
+      <form #cartForm="ngForm" (ngSubmit)="submitToCart()" class="cart-form">
+        
+        <!-- Email Field -->
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input 
+            type="email" 
+            id="email"
+            name="emailid" 
+            [(ngModel)]="jproduct.emailid"
+            #email="ngModel"
+            required
+            email
+            placeholder="your@email.com"
+            class="form-input"
+            [disabled]="isLoading">
+          <div class="error-text" *ngIf="email.touched && email.invalid">
+            <span *ngIf="email.errors?.['required']">Email is required</span>
+            <span *ngIf="email.errors?.['email']">Please enter a valid email</span>
+          </div>
+        </div>
+
+        <!-- Product Name Field -->
+        <div class="form-group">
+          <label for="productname">Product Name *</label>
+          <input 
+            type="text" 
+            id="productname"
+            name="productname" 
+            [(ngModel)]="jproduct.productname"
+            #productname="ngModel"
+            required
+            placeholder="Product name"
+            class="form-input"
+            [disabled]="isLoading">
+          <div class="error-text" *ngIf="productname.touched && productname.invalid">
+            Product name is required
+          </div>
+        </div>
+ <!-- Category -->
+<div class="form-group">
+  <label for="category">Category</label>
+  <input 
+    type="text"
+    id="category"
+    name="category"
+    [(ngModel)]="jproduct.categories"
+    class="form-input"
+    readonly>
+</div>
+        <!-- Price Field (Read-only) -->
+        <div class="form-group">
+          <label for="price">Price (₹) *</label>
+          <input 
+            type="number" 
+            id="price"
+            [(ngModel)]="jproduct.price" 
+            name="price"
+            placeholder="Price"
+            class="form-input"
+            readonly
+            disabled>
+        </div>
+
+        <!-- Quantity Field -->
+        <div class="form-group">
+          <label for="quantity">Quantity *</label>
+          <div class="quantity-input">
+            <button type="button" class="qty-btn" (click)="jproduct.quantity = Math.max(1, jproduct.quantity - 1)" [disabled]="isLoading || jproduct.quantity <= 1">−</button>
+            <input 
+              type="number" 
+              id="quantity"
+              name="quantity" 
+              [(ngModel)]="jproduct.quantity"
+              #quantity="ngModel"
+              min="1"
+              required
+              class="form-input qty-input"
+              [disabled]="isLoading">
+            <button type="button" class="qty-btn" (click)="jproduct.quantity = jproduct.quantity + 1" [disabled]="isLoading">+</button>
+          </div>
+          <div class="error-text" *ngIf="quantity.touched && quantity.invalid">
+            Quantity must be at least 1
+          </div>
+        </div>
+
+        <!-- Total Amount Display -->
+        <div class="form-group">
+          <label>Total Amount</label>
+          <div class="total-amount">
+            <span class="amount-value">₹{{ amount }}</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="form-actions">
+          <button 
+            type="submit" 
+            class="btn btn-primary"
+            [disabled]="!cartForm.valid || isLoading">
+            <span *ngIf="!isLoading">✓ Add to Cart</span>
+            <span *ngIf="isLoading">Adding...</span>
+          </button>
+          <button 
+            type="button" 
+            class="btn btn-secondary"
+            (click)="continueShopping()"
+            [disabled]="isLoading">
+            Continue Shopping
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+

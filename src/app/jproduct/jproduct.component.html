@@ -1,0 +1,162 @@
+<div class="jproduct-container">
+    <!-- Header Section -->
+    <div class="page-header">
+        <h1>Product Management</h1>
+       
+    </div>
+
+    <!-- Add Product Form Section -->
+    <section class="form-section">
+        <div class="form-card">
+            <div class="form-header">
+                <h2>Add New Product</h2>
+                <p class="form-subtitle"></p>
+            </div>
+
+            <form (ngSubmit)="submitdata()" class="product-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="pname">Product Name *</label>
+                        <input 
+                            type="text" 
+                            id="pname" 
+                            name="pname" 
+                            placeholder="e.g., Golden Engagement Ring"
+                            required 
+                            [(ngModel)]="jproduct.productname" 
+                            class="form-input" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="price">Price (₹) *</label>
+                        <input 
+                            type="number" 
+                            id="price" 
+                            name="price" 
+                            placeholder="Enter price"
+                            required 
+                            min="0" 
+                            [(ngModel)]="jproduct.price" 
+                            class="form-input" />
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="category">Categories *</label>
+                        <select 
+                            id="category" 
+                            name="category" 
+                            required 
+                            [(ngModel)]="jproduct.categories" 
+                            class="form-input">
+                            <option value="" disabled selected>Select categories</option>
+                            <option value="Gold">Gold</option>
+                            <option value="Diamond">Diamond</option>
+                            <option value="Platinum">Platinum</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="subcategorycode">Sub-Category Code *</label>
+                        <input 
+                            type="text" 
+                            id="subcategorycode" 
+                            name="subcategorycode" 
+                            placeholder="e.g., RC001, ENG002, NEC003"
+                            required 
+                            [(ngModel)]="jproduct.subcategorycode" 
+                            class="form-input" />
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="description">Description *</label>
+                        <textarea 
+                            id="description" 
+                            name="description" 
+                            rows="4" 
+                            placeholder="Describe the product features, material, and craftsmanship"
+                            required
+                            [(ngModel)]="jproduct.description"
+                            class="form-textarea"></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="photo">Product Image URL *</label>
+                        <input 
+                            type="text" 
+                            id="photo" 
+                            name="photo" 
+                            placeholder="https://example.com/image.jpg"
+                            [(ngModel)]="jproduct.photo" 
+                            required 
+                            class="form-input" />
+                    </div>
+                </div>
+
+                <!-- status message area -->
+                <div class="form-status" *ngIf="statusMessage">
+                    {{ statusMessage }}
+                </div>
+
+                <button type="submit" class="btn-submit" [disabled]="isSubmitting">
+                    <span class="btn-icon">
+                        <ng-container *ngIf="isSubmitting">⏳</ng-container>
+                    </span>
+                    {{ isSubmitting ? 'Adding...' : 'Add Product' }}
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Products Table Section -->
+    <section class="table-section">
+        <div class="table-header">
+            <h2>Products Inventory</h2>
+            <p class="table-subtitle">Manage and update your jewelry collection</p>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="products-table">
+                <thead>
+                    <tr>
+                        <th>Product ID</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price (₹)</th>
+                        <th>Description</th>
+                        <th>Image</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let product of jarr" class="product-row">
+                        <td class="cell-id" data-label="Product ID">
+                            <span class="id-badge">{{product.pid}}</span>
+                        </td>
+                        <td data-label="Name" class="cell-name">{{product.productname}}</td>
+                        <td data-label="Category" class="cell-category">
+                            <span class="category-badge">{{product.categories}}</span>
+                        </td>
+                        <td data-label="Price" class="cell-price">₹{{product.price}}</td>
+                        <td data-label="Description" class="cell-description">{{product.description | slice:0:40}}...</td>
+                        <td data-label="Image" class="cell-image">
+                            <div class="image-preview">
+                                <img [src]="product.photo" [alt]="product.productname" />
+                            </div>
+                        </td>
+                        <td data-label="Actions" class="cell-actions">
+                            <button class="btn-action btn-edit" (click)="updateproduct(product.pid)" title="Edit product">
+                                ✏️ Edit
+                            </button>
+                            <button class="btn-action btn-delete" (click)="delproduct(product.pid)" title="Delete product">
+                                🗑️ Delete
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div *ngIf="jarr.length === 0" class="empty-state">
+                <p>No products added yet. Start by adding your first jewelry piece! 💎</p>
+            </div>
+        </div>
+    </section>
+</div>

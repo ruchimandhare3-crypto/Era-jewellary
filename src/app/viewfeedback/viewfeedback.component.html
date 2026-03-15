@@ -1,0 +1,96 @@
+<div class="feedback-page">
+  <div class="container">
+    <!-- Header Section -->
+    <div class="header-section">
+      <h1>💬 Customer Feedback</h1>
+      <p class="subtitle">Read what our customers are saying</p>
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="errorMessage" class="alert alert-error">
+      <span>⚠️ {{ errorMessage }}</span>
+      <button class="retry-btn" (click)="retryLoadFeedbacks()" *ngIf="!isLoading">Retry</button>
+    </div>
+
+    <!-- Success Message -->
+    <div *ngIf="successMessage" class="alert alert-success">
+      ✓ {{ successMessage }}
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="loading-container">
+      <div class="spinner"></div>
+      <p>Loading feedbacks...</p>
+    </div>
+
+    <!-- Summary Stats -->
+    <div *ngIf="!isLoading && feedbacks.length > 0" class="summary-stats">
+      <div class="stat-card">
+        <div class="stat-icon">💬</div>
+        <div class="stat-content">
+          <div class="stat-label">Total Feedbacks</div>
+          <div class="stat-value">{{ totalFeedbacks }}</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⭐</div>
+        <div class="stat-content">
+          <div class="stat-label">Average Rating</div>
+          <div class="stat-value">{{ averageRating }}/5</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feedbacks View Section -->
+    <div *ngIf="!isLoading && feedbacks.length > 0" class="feedbacks-section">
+      <h2>All Feedbacks</h2>
+      <div class="feedbacks-container">
+        <div *ngFor="let feedback of feedbacks; let i = index" class="feedback-card">
+          <!-- Feedback Header -->
+          <div class="feedback-header">
+            <div class="feedback-meta">
+              <h3>Feedback #{{ i + 1 }}</h3>
+              <p class="feedback-email">📧 {{ feedback.emailid }}</p>
+              <p class="feedback-id">ID: {{ feedback.fid }}</p>
+            </div>
+            <button class="delete-btn" (click)="deleteFeedback(feedback.fid)" title="Delete Feedback">
+              <span>✕</span>
+            </button>
+          </div>
+
+          <!-- Rating Display -->
+          <div class="rating-section">
+            <label>Customer Rating</label>
+            <div class="rating-display">
+              <span class="stars">{{ getRatingStars(feedback.rating) }}</span>
+              <span class="rating-value">({{ feedback.rating }}/5)</span>
+            </div>
+          </div>
+
+          <!-- Feedback Message -->
+          <div class="feedback-content">
+            <label>Feedback Message</label>
+            <div class="feedback-text">
+              {{ feedback.suggesion || 'No message provided' }}
+            </div>
+          </div>
+
+          <!-- Feedback Actions -->
+          <div class="feedback-footer">
+            <span class="feedback-type" [ngClass]="'rating-' + (feedback.rating || 3)">
+              {{ feedback.rating >= 4 ? '😊 Positive' : feedback.rating === 3 ? '😐 Neutral' : '😞 Needs Improvement' }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!isLoading && feedbacks.length === 0" class="empty-state">
+      <div class="empty-icon">💬</div>
+      <h2>No Feedbacks Available</h2>
+      <p>There are no customer feedbacks yet. Check back soon!</p>
+    </div>
+  </div>
+</div>
+

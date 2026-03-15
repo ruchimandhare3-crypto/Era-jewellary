@@ -1,0 +1,65 @@
+<div class="showcart-container">
+  <h2>Your Cart</h2>
+
+  <div *ngIf="loading" class="info">
+    Loading your cart...
+  </div>
+
+  <div *ngIf="!loading && errorMessage" class="error">
+    {{ errorMessage }}
+    <div *ngIf="!emailid" class="actions">
+      <a routerLink="/log">Log in</a> to view your cart.
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !errorMessage">
+    <div *ngIf="cartItems.length === 0" class="info">
+      Your cart is empty.
+      <button class="btn" (click)="continueShopping()">Continue shopping</button>
+    </div>
+
+    <table *ngIf="cartItems.length > 0" class="cart-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Amount</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of cartItems">
+          <td>
+            <div class="product-name">
+              <strong>{{ item.productname }}</strong>
+              <div class="product-desc" *ngIf="item.description">{{ item.description }}</div>
+            </div>
+          </td>
+          <td>{{ item.category }}</td>
+          <td>{{ item.price | number:'1.2-2' }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ (item.price * item.quantity) | number:'1.2-2' }}</td>
+          <td>
+            <div class="action-buttons">
+              <button class="btn danger" (click)="removeItem(item)">Remove</button>
+              <button class="btn" (click)="buyNow(item)">Buy Now</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4" class="total-label">Total</td>
+          <td class="total-value">{{ totalAmount | number:'1.2-2' }}</td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="actions" *ngIf="cartItems.length > 0">
+      <button class="btn" (click)="continueShopping()">Continue shopping</button>
+    </div>
+  </div>
+</div>

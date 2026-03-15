@@ -1,0 +1,176 @@
+<div class="register-page">
+  <div class="register-container">
+    <!-- Header -->
+    <div class="register-header">
+      <h1>Create Your Account</h1>
+      
+    </div>
+
+    <!-- Registration Form -->
+    <form #regForm="ngForm" (ngSubmit)="submitdata()" class="register-form">
+      
+      <!-- Full Name -->
+      <div class="form-group">
+        <label for="name">Full Name *</label>
+        <input 
+          type="text" 
+          id="name" 
+          [(ngModel)]="reg.name" 
+          name="name" 
+          #nm="ngModel" 
+          required 
+          pattern="^[a-zA-Z\s]+$"
+          placeholder="Enter your full name"
+          class="form-input">
+        <div class="error-message" *ngIf="nm.touched && !nm.valid">
+          <span *ngIf="nm.errors?.['required']">Name is required</span>
+          <span *ngIf="nm.errors?.['pattern']">Name can contain only letters and spaces</span>
+        </div>
+      </div>
+
+      <!-- Email Address -->
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input 
+          type="email" 
+          id="email" 
+          [(ngModel)]="reg.emailid" 
+          name="email" 
+          #em="ngModel" 
+          required
+          placeholder="Enter your email address"
+          class="form-input">
+        <div class="error-message" *ngIf="em.touched && !em.valid">
+          <span *ngIf="em.errors?.['required']">Email is required</span>
+          <span *ngIf="em.errors?.['email']">Please enter a valid email</span>
+        </div>
+      </div>
+
+      <!-- Mobile Number -->
+      <div class="form-group">
+        <label for="mobile">Mobile Number *</label>
+        <input 
+          type="text" 
+          id="mobile" 
+          [(ngModel)]="reg.mobile" 
+          name="mobile" 
+          #mobile="ngModel" 
+          required 
+          pattern="^[6-9][0-9]{9}$"
+          placeholder="Enter your 10-digit mobile number"
+          class="form-input">
+        <div class="error-message" *ngIf="mobile.touched && !mobile.valid">
+          <span *ngIf="mobile.errors?.['required']">Mobile number is required</span>
+          <span *ngIf="mobile.errors?.['pattern']">Mobile number must be 10 digits starting with 6-9</span>
+        </div>
+      </div>
+
+      <!-- Address -->
+      <div class="form-group">
+        <label for="address">Address *</label>
+        <input 
+          type="text" 
+          id="address" 
+          [(ngModel)]="reg.address" 
+          name="address" 
+          #address="ngModel" 
+          required
+          placeholder="Enter your address"
+          class="form-input">
+        <div class="error-message" *ngIf="address.touched && !address.valid">
+          <span *ngIf="address.errors?.['required']">Address is required</span>
+        </div>
+      </div>
+
+      <!-- City -->
+      <div class="form-group">
+        <label for="city">City *</label>
+        <input 
+          type="text" 
+          id="city" 
+          [(ngModel)]="reg.city" 
+          name="city" 
+          #city="ngModel" 
+          required
+          placeholder="Enter your city"
+          class="form-input">
+        <div class="error-message" *ngIf="city.touched && !city.valid">
+          <span *ngIf="city.errors?.['required']">City is required</span>
+        </div>
+      </div>
+
+      <!-- Gender -->
+      <div class="form-group">
+        <label>Gender *</label>
+        <div class="gender-options">
+          <div class="radio-group">
+            <input 
+              type="radio" 
+              id="male" 
+              [(ngModel)]="reg.gender" 
+              name="gender" 
+              #gender="ngModel" 
+              value="Male"
+              required>
+            <label for="male" class="radio-label">Male</label>
+          </div>
+          <div class="radio-group">
+            <input 
+              type="radio" 
+              id="female" 
+              [(ngModel)]="reg.gender" 
+              name="gender" 
+              value="Female"
+              required>
+            <label for="female" class="radio-label">Female</label>
+          </div>
+          <div class="radio-group">
+            <input 
+              type="radio" 
+              id="other" 
+              [(ngModel)]="reg.gender" 
+              name="gender" 
+              value="Other"
+              required>
+            <label for="other" class="radio-label">Other</label>
+          </div>
+        </div>
+        <div class="error-message" *ngIf="gender.touched && !gender.valid">
+          <span *ngIf="gender.errors?.['required']">Please select a gender</span>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password">Password *</label>
+        <input 
+          type="password" 
+          id="password" 
+          [(ngModel)]="reg.password" 
+          name="password" 
+          #password="ngModel" 
+          required 
+          pattern="^(?=.*[a-zA-Z])(?=.*[0-9])(?=.*[!@#$%])[a-zA-Z0-9!@#$%]{8,15}$"
+          placeholder="Enter password (8-15 characters with letters, numbers, and special characters)"
+          class="form-input">
+        <div class="error-message" *ngIf="password.touched && !password.valid">
+          <span *ngIf="password.errors?.['required']">Password is required</span>
+          <span *ngIf="password.errors?.['pattern']">Password must be 8-15 characters with at least one letter, number, and special character (!&#64;#$%)</span>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button 
+        type="submit" 
+        class="submit-btn"
+        [disabled]="!regForm.valid">
+        Create Account
+      </button>
+
+      <!-- Login Link -->
+      
+    </form>
+  </div>
+</div>
+
+
